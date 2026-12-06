@@ -65,10 +65,10 @@ ro.incremental.enable=yes
 
 # LMKD / PSI
 ro.lmk.kill_heaviest_task=false
-ro.lmk.medium=900
-ro.lmk.psi_partial_stall_ms=100
-ro.lmk.swap_compression_ratio=4
-ro.lmk.swap_free_low_percentage=5
+ro.lmk.medium=800
+ro.lmk.psi_partial_stall_ms=70
+ro.lmk.swap_compression_ratio=2
+ro.lmk.swap_free_low_percentage=10
 
 # Media & Video
 media.stagefright.thumbnail.prefer_hw_codecs=true

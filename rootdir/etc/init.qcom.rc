@@ -44,12 +44,11 @@ on init
     # Set permissions for persist partition
     mkdir /mnt/vendor/persist 0771 root system
 	
-    # Create cgroup mount point for memory
-    mkdir /sys/fs/cgroup/memory/bg 0750 root system
-    write /sys/fs/cgroup/memory/bg/memory.swappiness 140
-    write /sys/fs/cgroup/memory/bg/memory.move_charge_at_immigrate 1
-    chown root system /sys/fs/cgroup/memory/bg/tasks
-    chmod 0660 /sys/fs/cgroup/memory/bg/tasks
+    mkdir /dev/memcg/bg 0750 root system
+    write /dev/memcg/bg/memory.swappiness 140
+    write /dev/memcg/bg/memory.move_charge_at_immigrate 1
+    chown root system /dev/memcg/bg/tasks
+    chmod 0660 /dev/memcg/bg/tasks
 	
 
 on post-fs
