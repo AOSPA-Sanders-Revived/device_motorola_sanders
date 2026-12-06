@@ -92,7 +92,6 @@ allow charge_only property_socket:sock_file write;
 allow charge_only init:unix_stream_socket connectto;
 
 # Props
-get_prop(charge_only, powerctl_prop)
 set_prop(charge_only, powerctl_prop)
 get_prop(charge_only, vendor_display_prop)
 get_prop(charge_only, moto_boot_prop)

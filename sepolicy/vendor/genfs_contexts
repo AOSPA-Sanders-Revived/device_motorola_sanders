@@ -1,19 +1,32 @@
-genfscon debugfs /wlan0   u:object_r:debugfs_wlan:s0
+# Debugfs
+genfscon debugfs /wlan_wcnss                                                                                                          u:object_r:debugfs_wlan:s0
+genfscon debugfs /rmt_storage                                                                                                         u:object_r:debugfs_rmts:s0
 
-genfscon sysfs /devices/virtual/hwmon                                         u:object_r:sysfs_hwmon:s0
+# Devfreq (cpubw/mincpubw/memlat already labeled by qcom sepolicy-legacy-um)
+genfscon sysfs /devices/platform/soc/soc:qcom,gpubw/devfreq                                                                           u:object_r:sysfs_devfreq:s0
 
-genfscon sysfs /devices/soc/soc:qcom,cpubw                                    u:object_r:sysfs_devfreq:s0
-genfscon sysfs /devices/soc/soc:qcom,mincpubw                                 u:object_r:sysfs_devfreq:s0
-genfscon sysfs /devices/soc/soc:qcom,memlat-cpu0                              u:object_r:sysfs_devfreq:s0
-genfscon sysfs /devices/soc/soc:qcom,memlat-cpu4                              u:object_r:sysfs_devfreq:s0
+# Camera (video4linux)
+genfscon sysfs /devices/platform/soc/1b00000.qcom,msm-cam/video4linux                                                                 u:object_r:sysfs_graphics:s0
+genfscon sysfs /devices/platform/soc/1b0c000.qcom,cci/1b0c000.qcom,cci:qcom,camera@0/video4linux                                      u:object_r:sysfs_graphics:s0
+genfscon sysfs /devices/platform/soc/1b0c000.qcom,cci/1b0c000.qcom,cci:qcom,camera@1/video4linux                                      u:object_r:sysfs_graphics:s0
+genfscon sysfs /devices/platform/soc/1b0c000.qcom,cci/1b0c000.qcom,cci:qcom,camera@2/video4linux                                      u:object_r:sysfs_graphics:s0
 
-genfscon sysfs /devices/soc/ca0c000.qcom,cci/ca0c000.qcom,cci:qcom,camera@0/video4linux/video4/name u:object_r:sysfs_graphics:s0
-genfscon sysfs /devices/soc/ca0c000.qcom,cci/ca0c000.qcom,cci:qcom,camera@1/video4linux/video5/name u:object_r:sysfs_graphics:s0
-genfscon sysfs /devices/soc/ca0c000.qcom,cci/ca0c000.qcom,cci:qcom,camera@2/video4linux/video6/name u:object_r:sysfs_graphics:s0
+# Battery / Thermal
+genfscon sysfs /devices/platform/soc/200f000.qcom,spmi/spmi-0/spmi0-02/200f000.qcom,spmi:qcom,pmi8950@2:qcom,qpnp-smbcharger/power_supply/battery/system_temp_level u:object_r:sysfs_batteryinfo:s0
+genfscon sysfs /devices/virtual/hwmon                                                                                                 u:object_r:sysfs_hwmon:s0
 
-genfscon sysfs /devices/soc/c176000.i2c/i2c-2/2-005b/leds/vibrator            u:object_r:sysfs_leds:s0
-genfscon sysfs /devices/soc/soc:mmi_pl_chg_manager/power_supply/mmi_pl_chg_manager          u:object_r:sysfs_battery_supply:s0
-genfscon sysfs /devices/soc/qpnp-smbcharger-17/power_supply/battery/system_temp_level u:object_r:sysfs_batteryinfo:s0
+# LEDs (charging & camera flash)
+genfscon sysfs /devices/platform/soc/200f000.qcom,spmi/spmi-0/spmi0-02/200f000.qcom,spmi:qcom,pmi8950@2:qcom,leds@1000/leds           u:object_r:sysfs_leds:s0
+genfscon sysfs /devices/platform/soc/soc:qcom,camera-flash/leds                                                                       u:object_r:sysfs_leds:s0
 
-genfscon sysfs /devices/soc/soc:gpio_keys/input/input7    u:object_r:sysfs_input:s0
-genfscon sysfs /devices/platform/soc/7af8000.spi/spi_master/spi8/spi8.0 u:object_r:sysfs_fingerprint:s0
+# Extcon
+genfscon sysfs /devices/platform/soc/soc:qcom,mdss_wb_panel/extcon                                                                    u:object_r:sysfs_extcon:s0
+
+# Input / Sensors
+genfscon sysfs /devices/platform/soc/soc:gpio_keys/input                                                                              u:object_r:sysfs_input:s0
+genfscon sysfs /devices/virtual/input                                                                                                 u:object_r:sysfs_input:s0
+genfscon sysfs /class/capsense                                                                                                        u:object_r:sysfs_sensor:s0
+
+# Fingerprint
+genfscon sysfs /devices/platform/soc/7af8000.spi/spi_master/spi8/spi8.0                                                               u:object_r:sysfs_fingerprint:s0
+

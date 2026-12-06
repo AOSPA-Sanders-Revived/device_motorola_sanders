@@ -42,9 +42,15 @@ vendor.wlan.driver.config	u:object_r:vendor_wifi_prop:s0
 
 wifi.active.interface      u:object_r:wifi_hal_prop:s0
 
+persist.backup.ntpServer            u:object_r:vendor_default_prop:s0 exact string
+av.debug.disable.pers.cache         u:object_r:vendor_default_prop:s0 exact bool
+media.aac_51_output_enabled         u:object_r:vendor_default_prop:s0 exact bool
+media.msm8956hw                     u:object_r:vendor_default_prop:s0 exact int
+mmp.enable.3g2                       u:object_r:vendor_default_prop:s0 exact bool
+persist.data.netmgrd.qos.enable     u:object_r:vendor_default_prop:s0 exact bool
+
 # Bluetooth
 persist.vendor.bt.            u:object_r:vendor_bluetooth_prop:s0
-persist.vendor.bt.address     u:object_r:vendor_bluetooth_prop:s0
 
 # Audio
 ro.qc.sdk.audio.              u:object_r:vendor_audio_prop:s0
