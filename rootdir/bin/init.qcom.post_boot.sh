@@ -40,46 +40,6 @@ function 8953_sched_dcvs_eas()
     echo 85 > /sys/devices/system/cpu/cpufreq/schedutil/hispeed_load
 }
 
-function 8953_sched_dcvs_hmp()
-{
-    # scheduler settings
-    echo 3 > /proc/sys/kernel/sched_window_stats_policy
-    echo 3 > /proc/sys/kernel/sched_ravg_hist_size
-    # task packing settings
-    echo 0 > /sys/devices/system/cpu/cpu0/sched_static_cpu_pwr_cost
-    echo 0 > /sys/devices/system/cpu/cpu1/sched_static_cpu_pwr_cost
-    echo 0 > /sys/devices/system/cpu/cpu2/sched_static_cpu_pwr_cost
-    echo 0 > /sys/devices/system/cpu/cpu3/sched_static_cpu_pwr_cost
-    echo 0 > /sys/devices/system/cpu/cpu4/sched_static_cpu_pwr_cost
-    echo 0 > /sys/devices/system/cpu/cpu5/sched_static_cpu_pwr_cost
-    echo 0 > /sys/devices/system/cpu/cpu6/sched_static_cpu_pwr_cost
-    echo 0 > /sys/devices/system/cpu/cpu7/sched_static_cpu_pwr_cost
-    # spill load is set to 100% by default in the kernel
-    echo 3 > /proc/sys/kernel/sched_spill_nr_run
-    # Apply inter-cluster load balancer restrictions
-    echo 1 > /proc/sys/kernel/sched_restrict_cluster_spill
-    # set sync wakee policy tunable
-    echo 1 > /proc/sys/kernel/sched_prefer_sync_wakee_to_waker
-
-    # governor settings
-    echo 1 > /sys/devices/system/cpu/cpu0/online
-    echo "interactive" > /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor
-    echo "19000 1401600:39000" > /sys/devices/system/cpu/cpufreq/interactive/above_hispeed_delay
-    echo 85 > /sys/devices/system/cpu/cpufreq/interactive/go_hispeed_load
-    echo 20000 > /sys/devices/system/cpu/cpufreq/interactive/timer_rate
-    echo 1401600 > /sys/devices/system/cpu/cpufreq/interactive/hispeed_freq
-    echo 0 > /sys/devices/system/cpu/cpufreq/interactive/io_is_busy
-    echo "85 1401600:80" > /sys/devices/system/cpu/cpufreq/interactive/target_loads
-    echo 39000 > /sys/devices/system/cpu/cpufreq/interactive/min_sample_time
-    echo 40000 > /sys/devices/system/cpu/cpufreq/interactive/sampling_down_factor
-    echo 19 > /proc/sys/kernel/sched_upmigrate_min_nice
-    # Enable sched guided freq control
-    echo 1 > /sys/devices/system/cpu/cpufreq/interactive/use_sched_load
-    echo 1 > /sys/devices/system/cpu/cpufreq/interactive/use_migration_notif
-    echo 200000 > /proc/sys/kernel/sched_freq_inc_notify
-    echo 200000 > /proc/sys/kernel/sched_freq_dec_notify
-}
-
 function configure_read_ahead_kb_values() {
     MemTotalStr=`cat /proc/meminfo | grep MemTotal`
     MemTotal=${MemTotalStr:16:8}
@@ -120,7 +80,7 @@ case "$target" in
                 # init task load, restrict wakeups to preferred cluster
                 echo 15 > /proc/sys/kernel/sched_init_task_load
 
-                for devfreq_gov in /sys/class/devfreq/qcom,mincpubw*/governor
+                for devfreq_gov in /sys/class/devfreq/*qcom,mincpubw*/governor
                 do
                     echo "cpufreq" > $devfreq_gov
                 done
@@ -179,37 +139,7 @@ case "$target" in
                     echo 40 > $gpu_bimc_io_percent
                 done
 
-                # disable thermal & BCL core_control to update interactive gov settings
-                echo 0 > /sys/module/msm_thermal/core_control/enabled
-                for mode in /sys/devices/soc.0/qcom,bcl.*/mode
-                do
-                    echo -n disable > $mode
-                done
-                for hotplug_mask in /sys/devices/soc.0/qcom,bcl.*/hotplug_mask
-                do
-                    bcl_hotplug_mask=`cat $hotplug_mask`
-                    echo 0 > $hotplug_mask
-                done
-                for hotplug_soc_mask in /sys/devices/soc.0/qcom,bcl.*/hotplug_soc_mask
-                do
-                    bcl_soc_hotplug_mask=`cat $hotplug_soc_mask`
-                    echo 0 > $hotplug_soc_mask
-                done
-                for mode in /sys/devices/soc.0/qcom,bcl.*/mode
-                do
-                    echo -n enable > $mode
-                done
-
-                # if the kernel version >=4.9, use the schedutil governor
-                KernelVersionStr=`cat /proc/sys/kernel/osrelease`
-                KernelVersionS=${KernelVersionStr:2:2}
-                KernelVersionA=${KernelVersionStr:0:1}
-                KernelVersionB=${KernelVersionS%.*}
-                if [ $KernelVersionA -ge 4 ] && [ $KernelVersionB -ge 9 ]; then
-                    8953_sched_dcvs_eas
-                else
-                    8953_sched_dcvs_hmp
-                fi
+                8953_sched_dcvs_eas
                 echo 652800 > /sys/devices/system/cpu/cpu0/cpufreq/scaling_min_freq
 
                 # Bring up all cores online
@@ -224,25 +154,6 @@ case "$target" in
                 # Enable low power modes
                 echo 0 > /sys/module/lpm_levels/parameters/sleep_disabled
 
-                # re-enable thermal & BCL core_control now
-                echo 1 > /sys/module/msm_thermal/core_control/enabled
-                for mode in /sys/devices/soc.0/qcom,bcl.*/mode
-                do
-                    echo -n disable > $mode
-                done
-                for hotplug_mask in /sys/devices/soc.0/qcom,bcl.*/hotplug_mask
-                do
-                    echo $bcl_hotplug_mask > $hotplug_mask
-                done
-                for hotplug_soc_mask in /sys/devices/soc.0/qcom,bcl.*/hotplug_soc_mask
-                do
-                    echo $bcl_soc_hotplug_mask > $hotplug_soc_mask
-                done
-                for mode in /sys/devices/soc.0/qcom,bcl.*/mode
-                do
-                    echo -n enable > $mode
-                done
-
                 # SMP scheduler
                 echo 85 > /proc/sys/kernel/sched_upmigrate
                 echo 85 > /proc/sys/kernel/sched_downmigrate
@@ -252,153 +163,6 @@ case "$target" in
 
                 # Set Read ahead values
                 configure_read_ahead_kb_values
-            ;;
-            "349" | "350")
-                for devfreq_gov in /sys/class/devfreq/qcom,mincpubw*/governor
-                do
-                    echo "cpufreq" > $devfreq_gov
-                done
-                for cpubw in /sys/class/devfreq/*qcom,cpubw*
-                do
-                    echo "bw_hwmon" > $cpubw/governor
-                    echo "1611 3221 5859 6445 7104" > $cpubw/bw_hwmon/mbps_zones
-                    echo 4 > $cpubw/bw_hwmon/sample_ms
-                    echo 34 > $cpubw/bw_hwmon/io_percent
-                    echo 20 > $cpubw/bw_hwmon/hist_memory
-                    echo 80 > $cpubw/bw_hwmon/down_thres
-                    echo 0 > $cpubw/bw_hwmon/hyst_length
-                    echo 0 > $cpubw/bw_hwmon/guard_band_mbps
-                    echo 50 > $cpubw/polling_interval
-                    echo 250 > $cpubw/bw_hwmon/up_scale
-                    echo 1600 > $cpubw/bw_hwmon/idle_mbps
-                done
-
-                # Configure DCC module to capture critical register contents when device crashes
-                for DCC_PATH in /sys/bus/platform/devices/*.dcc*
-                do
-                    echo  0 > $DCC_PATH/enable
-                    echo cap >  $DCC_PATH/func_type
-                    echo sram > $DCC_PATH/data_sink
-                    echo  1 > $DCC_PATH/config_reset
-
-                    # Register specifies APC CPR closed-loop settled voltage for current voltage corner
-                    echo 0xb1d2c18 1 > $DCC_PATH/config
-
-                    # Register specifies SW programmed open-loop voltage for current voltage corner
-                    echo 0xb1d2900 1 > $DCC_PATH/config
-
-                    # Register specifies APM switch settings and APM FSM state
-                    echo 0xb1112b0 1 > $DCC_PATH/config
-
-                    # Register specifies CPR mode change state and also #online cores input to CPR HW
-                    echo 0xb018798 1 > $DCC_PATH/config
-
-                    echo  1 > $DCC_PATH/enable
-                done
-
-                # disable thermal & BCL core_control to update interactive gov settings
-                echo 0 > /sys/module/msm_thermal/core_control/enabled
-                for mode in /sys/devices/soc.0/qcom,bcl.*/mode
-                do
-                    echo -n disable > $mode
-                done
-                for hotplug_mask in /sys/devices/soc.0/qcom,bcl.*/hotplug_mask
-                do
-                    bcl_hotplug_mask=`cat $hotplug_mask`
-                    echo 0 > $hotplug_mask
-                done
-                for hotplug_soc_mask in /sys/devices/soc.0/qcom,bcl.*/hotplug_soc_mask
-                do
-                    bcl_soc_hotplug_mask=`cat $hotplug_soc_mask`
-                    echo 0 > $hotplug_soc_mask
-                done
-                for mode in /sys/devices/soc.0/qcom,bcl.*/mode
-                do
-                    echo -n enable > $mode
-                done
-
-                # configure governor settings for little cluster
-                echo 1 > /sys/devices/system/cpu/cpu0/online
-                echo "schedutil" > /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor
-                echo 0 > /sys/devices/system/cpu/cpu0/cpufreq/schedutil/rate_limit_us
-                echo 1363200 > /sys/devices/system/cpu/cpu0/cpufreq/schedutil/hispeed_freq
-                # default value for hispeed_load is 90, for sdm632 it should be 85
-                echo 85 > /sys/devices/system/cpu/cpu0/cpufreq/schedutil/hispeed_load
-                # sched_load_boost as -6 is equivalent to target load as 85.
-                echo -6 > /sys/devices/system/cpu/cpu0/sched_load_boost
-                echo -6 > /sys/devices/system/cpu/cpu1/sched_load_boost
-                echo -6 > /sys/devices/system/cpu/cpu2/sched_load_boost
-                echo -6 > /sys/devices/system/cpu/cpu3/sched_load_boost
-
-                # configure governor settings for big cluster
-                echo 1 > /sys/devices/system/cpu/cpu4/online
-                echo "schedutil" > /sys/devices/system/cpu/cpu4/cpufreq/scaling_governor
-                echo 0 > /sys/devices/system/cpu/cpu4/cpufreq/schedutil/rate_limit_us
-                echo 1401600 > /sys/devices/system/cpu/cpu4/cpufreq/schedutil/hispeed_freq
-                # default value for hispeed_load is 90, for sdm632 it should be 85
-                echo 85 > /sys/devices/system/cpu/cpu4/cpufreq/schedutil/hispeed_load
-                # sched_load_boost as -6 is equivalent to target load as 85.
-                echo -6 >  /sys/devices/system/cpu/cpu4/sched_load_boost
-                echo -6 > /sys/devices/system/cpu/cpu5/sched_load_boost
-                echo -6 > /sys/devices/system/cpu/cpu7/sched_load_boost
-                echo -6 > /sys/devices/system/cpu/cpu6/sched_load_boost
-
-                echo 614400 > /sys/devices/system/cpu/cpu0/cpufreq/scaling_min_freq
-                echo 633600 > /sys/devices/system/cpu/cpu4/cpufreq/scaling_min_freq
-
-                # cpuset settings
-                echo 0-3 > /dev/cpuset/background/cpus
-                echo 0-3 > /dev/cpuset/system-background/cpus
-                # choose idle CPU for top app tasks
-                echo 1 > /dev/stune/top-app/schedtune.prefer_idle
-
-                # re-enable thermal & BCL core_control now
-                echo 1 > /sys/module/msm_thermal/core_control/enabled
-                for mode in /sys/devices/soc.0/qcom,bcl.*/mode
-                do
-                    echo -n disable > $mode
-                done
-                for hotplug_mask in /sys/devices/soc.0/qcom,bcl.*/hotplug_mask
-                do
-                    echo $bcl_hotplug_mask > $hotplug_mask
-                done
-                for hotplug_soc_mask in /sys/devices/soc.0/qcom,bcl.*/hotplug_soc_mask
-                do
-                    echo $bcl_soc_hotplug_mask > $hotplug_soc_mask
-                done
-                for mode in /sys/devices/soc.0/qcom,bcl.*/mode
-                do
-                    echo -n enable > $mode
-                done
-
-                # Disable Core control
-                echo 0 > /sys/devices/system/cpu/cpu0/core_ctl/enable
-                echo 0 > /sys/devices/system/cpu/cpu4/core_ctl/enable
-
-                # Bring up all cores online
-                echo 1 > /sys/devices/system/cpu/cpu1/online
-                echo 1 > /sys/devices/system/cpu/cpu2/online
-                echo 1 > /sys/devices/system/cpu/cpu3/online
-                echo 1 > /sys/devices/system/cpu/cpu4/online
-                echo 1 > /sys/devices/system/cpu/cpu5/online
-                echo 1 > /sys/devices/system/cpu/cpu6/online
-                echo 1 > /sys/devices/system/cpu/cpu7/online
-
-                # Enable low power modes
-                echo 0 > /sys/module/lpm_levels/parameters/sleep_disabled
-
-                # Setting b.L scheduler parameters
-                echo 76 > /proc/sys/kernel/sched_downmigrate
-                echo 86 > /proc/sys/kernel/sched_upmigrate
-                echo 80 > /proc/sys/kernel/sched_group_downmigrate
-                echo 90 > /proc/sys/kernel/sched_group_upmigrate
-                echo 1 > /proc/sys/kernel/sched_walt_rotate_big_tasks
-
-                # Enable min frequency adjustment for big cluster
-                if [ -f /sys/module/big_cluster_min_freq_adjust/parameters/min_freq_cluster ]; then
-                    echo "4-7" > /sys/module/big_cluster_min_freq_adjust/parameters/min_freq_cluster
-                fi
-                echo 1 > /sys/module/big_cluster_min_freq_adjust/parameters/min_freq_adjust
             ;;
         esac
     ;;
