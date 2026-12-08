@@ -707,5 +707,5 @@ vendor/etc/wifi/WCNSS_qcom_wlan_nv_India.bin;SYMLINK=vendor/firmware/wlan/prima/
 vendor/etc/wifi/WCNSS_qcom_wlan_nv_epa.bin;SYMLINK=vendor/firmware/wlan/prima/WCNSS_qcom_wlan_nv_epa.bin
 vendor/etc/wifi/WCNSS_wlan_dictionary.dat;SYMLINK=vendor/firmware/wlan/prima/WCNSS_wlan_dictionary.dat
 
-# Wi-Fi - from deen_sprout
-vendor/bin/cnss-daemon
+# Wi-Fi - from FP3-REL-6.A.040.4-gms-c8a26ca8-user
+vendor/bin/cnss-daemon|9ac60833b65f7555d5f091587ac56f4c366a1189

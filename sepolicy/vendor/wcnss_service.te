@@ -1,4 +1,6 @@
 get_prop(wcnss_service, moto_boot_prop);
 set_prop(wcnss_service, vendor_wifi_prop);
 
+allow wcnss_service sysfs_net:file rw_file_perms;
+
 dontaudit wcnss_service { default_prop system_prop }:file r_file_perms;

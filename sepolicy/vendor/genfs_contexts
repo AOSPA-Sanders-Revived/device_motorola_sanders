@@ -30,3 +30,5 @@ genfscon sysfs /class/capsense                                                  
 # Fingerprint
 genfscon sysfs /devices/platform/soc/7af8000.spi/spi_master/spi8/spi8.0                                                               u:object_r:sysfs_fingerprint:s0
 
+# Wi-Fi (WCNSS / Prima)
+genfscon sysfs /devices/platform/soc/a000000.qcom,wcnss-wlan/net                                                                      u:object_r:sysfs_net:s0
