@@ -350,6 +350,10 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     libjson
 
+# QTI Components
+TARGET_COMMON_QTI_COMPONENTS += \
+    av
+
 # Radio / Telephony / IMS
 PRODUCT_PACKAGES += \
     CarrierConfigOverlay \
