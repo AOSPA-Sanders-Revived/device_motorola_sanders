@@ -352,7 +352,8 @@ PRODUCT_PACKAGES += \
 
 # QTI Components
 TARGET_COMMON_QTI_COMPONENTS += \
-    av
+    av \
+    vibrator
 
 # Radio / Telephony / IMS
 PRODUCT_PACKAGES += \
@@ -408,13 +409,6 @@ PRODUCT_VENDOR_PROPERTIES += \
     vendor.usb.controller=7000000.dwc3 \
     vendor.usb.use_ffs_mtp=0 \
     vendor.usb.use_gadget_hal=0
-
-# Vibrator
-PRODUCT_PACKAGES += \
-    vendor.qti.hardware.vibrator.service
-
-PRODUCT_COPY_FILES += \
-    vendor/qcom/opensource/vibrator/excluded-input-devices.xml:$(TARGET_COPY_OUT_VENDOR)/etc/excluded-input-devices.xml
 
 # Wi-Fi & WCNSS
 PRODUCT_PACKAGES += \
