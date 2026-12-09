@@ -1,6 +1,6 @@
 #!/usr/bin/env -S PYTHONPATH=../../../tools/extract-utils python3
 #
-# SPDX-FileCopyrightText: 2026 The LineageOS Project
+# SPDX-FileCopyrightText: 2026-2027 Paranoid Android
 # SPDX-License-Identifier: Apache-2.0
 #
 
@@ -59,11 +59,6 @@ def rename_ppeiscore_symbols(
 namespace_imports = [
     'device/motorola/sanders',
     'hardware/motorola',
-    'hardware/qcom-caf/msm8953',
-    'hardware/qcom-caf/wlan',
-    'vendor/qcom/opensource/dataservices',
-    'vendor/qcom/opensource/commonsys/display',
-    'vendor/qcom/opensource/display',
 ]
 
 blob_fixups: blob_fixups_user_type = {

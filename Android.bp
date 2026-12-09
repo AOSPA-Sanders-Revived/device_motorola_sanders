@@ -1,16 +1,9 @@
 //
-// Copyright (C) 2024-2026 The LineageOS Project
-//
+// SPDX-FileCopyrightText: 2026-2027 Paranoid Android
 // SPDX-License-Identifier: Apache-2.0
 //
 
-soong_namespace {
-    imports: [
-        "hardware/qcom-caf/common/libqti-perfd-client",
-        "hardware/qcom-caf/msm8953",
-        "vendor/qcom/opensource/display",
-    ],
-}
+soong_namespace {}
 
 install_symlink {
     name: "dsp_symlink",

@@ -23,7 +23,7 @@ cc_library_shared {
         "libhardware_headers",
         "camera_common_headers",
         "media_plugin_headers",
-        "generated_kernel_headers",
+        "qti_kernel_headers",
     ],
 
     vendor: true,

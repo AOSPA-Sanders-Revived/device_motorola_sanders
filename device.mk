@@ -1,11 +1,17 @@
 #
-# Copyright (C) 2017-2026 The LineageOS Project
-#
+# SPDX-FileCopyrightText: 2026-2027 Paranoid Android
 # SPDX-License-Identifier: Apache-2.0
 #
 
-# Add common definitions for Qualcomm
-$(call inherit-product, hardware/qcom-caf/common/common.mk)
+# Platform & QCOM Common
+TARGET_BOARD_PLATFORM := msm8953
+TARGET_KERNEL_VERSION := 4.9
+
+TARGET_PROVIDES_POWERHAL := true
+
+# Linker config for liboemcrypto
+PRODUCT_VENDOR_LINKER_CONFIG_FRAGMENTS += \
+    $(LOCAL_PATH)/configs/linker.config.json
 
 # Dalvik
 $(call inherit-product, frameworks/native/build/phone-xhdpi-4096-dalvik-heap.mk)
@@ -37,6 +43,7 @@ PRODUCT_SHIPPING_API_LEVEL := 25
 PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH) \
     hardware/motorola \
+    hardware/qcom/wlan \
     vendor/qcom/opensource/usb/etc
 
 # ANT+ interface required by com.dsi.ant@1.0-impl and libbt-hidlclient
@@ -97,7 +104,6 @@ PRODUCT_COPY_FILES += \
 
 # Display / Graphics
 $(call soong_config_set_bool,libui,legacy_gralloc,true)
-$(call soong_config_set_bool,surfaceflinger,register_displayservice,true)
 
 PRODUCT_PACKAGES += \
     android.hardware.graphics.allocator@2.0-impl:64 \
@@ -105,12 +111,11 @@ PRODUCT_PACKAGES += \
     android.hardware.graphics.composer@2.1-service \
     android.hardware.graphics.mapper@2.0-impl-2.1 \
     gralloc.msm8953 \
-    hwcomposer.qcom \
+    hwcomposer.msm8953 \
     libdisplayconfig \
     libqdMetaData \
     libtinyxml \
     libvulkan \
-    lineage.frameworks.displayservice@1.0.vendor \
     vendor.display.config@1.0.vendor \
     vendor.qti.hardware.memtrack-service
 
@@ -133,7 +138,8 @@ PRODUCT_PACKAGES += \
 # FM Radio
 PRODUCT_PACKAGES += \
     RevampedFMRadio \
-    libqcomfmjni
+    libqcomfmjni \
+    vendor.qti.hardware.fm@1.0.vendor
 
 # Framework Detect
 PRODUCT_PACKAGES += \
@@ -224,7 +230,7 @@ PRODUCT_PACKAGES += \
 
 # Lights
 PRODUCT_PACKAGES += \
-    android.hardware.light-service.lineage
+    vendor.qti.hardware.lights.service
 
 # Media & Codecs
 
@@ -274,13 +280,9 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/com.nxp.mifare.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/com.nxp.mifare.xml
 
 # Overlays
-DEVICE_PACKAGE_OVERLAYS += \
-    $(LOCAL_PATH)/overlay-lineage
-
 PRODUCT_PACKAGES += \
     FrameworksResSanders \
     SettingsResSanders \
-    DisplayChanger \
     SystemUIResSanders \
     TelephonyResSanders
 
@@ -330,10 +332,8 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.software.vulkan.deqp.level-2020-03-01.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.vulkan.deqp.level.xml
 
 # Power & Performance
-$(call soong_config_set_bool,qtipower,interaction_boost,true)
-
 PRODUCT_PACKAGES += \
-    android.hardware.power-service-qti \
+    android.hardware.power-service \
     android.hardware.power@1.2.vendor \
     libqti-perfd-client \
     vendor.qti.hardware.perf@2.2.vendor
@@ -349,11 +349,6 @@ PRODUCT_PACKAGES += \
 # QMI
 PRODUCT_PACKAGES += \
     libjson
-
-# Qualcomm Whitelist
-PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/permissions/privapp-permissions-qti.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/privapp-permissions-qti.xml \
-    $(LOCAL_PATH)/configs/qti_whitelist.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/sysconfig/qti_whitelist.xml
 
 # Radio / Telephony / IMS
 PRODUCT_PACKAGES += \
@@ -401,9 +396,14 @@ PRODUCT_COPY_FILES += \
 
 # USB
 PRODUCT_PACKAGES += \
-    android.hardware.usb@1.3-service.basic \
+    android.hardware.usb@1.0-service \
     init.qcom.usb.rc \
     init.qcom.usb.sh
+
+PRODUCT_VENDOR_PROPERTIES += \
+    vendor.usb.controller=7000000.dwc3 \
+    vendor.usb.use_ffs_mtp=0 \
+    vendor.usb.use_gadget_hal=0
 
 # Vibrator
 PRODUCT_PACKAGES += \

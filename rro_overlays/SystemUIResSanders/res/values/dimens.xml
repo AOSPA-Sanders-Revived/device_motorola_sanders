@@ -1,12 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-     SPDX-FileCopyrightText: 2026 The LineageOS Project
+     SPDX-FileCopyrightText: 2026-2027 Paranoid Android
      SPDX-License-Identifier: Apache-2.0
 -->
 
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <!-- Default radius of the software rounded corners. -->
     <dimen name="rounded_corner_content_padding">2.0dip</dimen>
-    <dimen name="rounded_corner_radius">8.0dip</dimen>
     <dimen name="ongoing_appops_dot_min_padding">2.0dip</dimen>
 </resources>

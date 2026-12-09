@@ -1,5 +1,7 @@
-# SPDX-FileCopyrightText: The LineageOS Project
+#
+# SPDX-FileCopyrightText: 2026-2027 Paranoid Android
 # SPDX-License-Identifier: Apache-2.0
+#
 
 DEVICE_PATH := device/motorola/sanders
 
@@ -51,6 +53,8 @@ TARGET_ENFORCES_QSSI := true
 
 # Display
 TARGET_SCREEN_DENSITY := 420
+TARGET_USES_GRALLOC1 := true
+TARGET_USES_HWC2 := true
 
 # GPS
 BOARD_VENDOR_QCOM_GPS_LOC_API_HARDWARE := default
@@ -58,10 +62,8 @@ LOC_HIDL_VERSION := 4.0
 
 # HIDL
 DEVICE_MANIFEST_FILE := $(DEVICE_PATH)/configs/vintf/manifest.xml
-DEVICE_MATRIX_FILE := hardware/qcom-caf/common/compatibility_matrix.xml
-DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE := \
-    $(DEVICE_PATH)/configs/vintf/framework_compatibility_matrix.xml \
-    hardware/qcom-caf/common/vendor_framework_compatibility_matrix.xml
+DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += \
+    $(DEVICE_PATH)/configs/vintf/framework_compatibility_matrix.xml
 
 # Kernel
 BOARD_KERNEL_BASE := 0x80000000
@@ -76,23 +78,23 @@ BOARD_KERNEL_RAMDISK_OFFSET := 0x01000000
 BOARD_MKBOOTIMG_ARGS := --ramdisk_offset $(BOARD_RAMDISK_OFFSET) --tags_offset $(BOARD_KERNEL_TAGS_OFFSET)
 BOARD_RAMDISK_USE_XZ := true
 
-TARGET_KERNEL_CLANG_VERSION := r596125
-TARGET_KERNEL_ADDITIONAL_FLAGS := LLVM=1 LLVM_IAS=1
-KERNEL_LLVM_BIN = $(TARGET_KERNEL_CLANG_PATH)/bin
-KERNEL_CC = CC=$(KERNEL_LLVM_BIN)/clang LD=$(KERNEL_LLVM_BIN)/ld.lld
-KERNEL_CROSS_COMPILE = \
-    CROSS_COMPILE=aarch64-linux-gnu- CROSS_COMPILE_ARM32=arm-linux-androideabi- \
-    AR=$(KERNEL_LLVM_BIN)/llvm-ar NM=$(KERNEL_LLVM_BIN)/llvm-nm \
-    OBJCOPY=$(KERNEL_LLVM_BIN)/llvm-objcopy OBJDUMP=$(KERNEL_LLVM_BIN)/llvm-objdump \
-    READELF=$(KERNEL_LLVM_BIN)/llvm-readelf STRIP=$(KERNEL_LLVM_BIN)/llvm-strip \
-    LLVM_AR=$(KERNEL_LLVM_BIN)/llvm-ar LLVM_NM=$(KERNEL_LLVM_BIN)/llvm-nm \
-    HOSTCC=$(KERNEL_LLVM_BIN)/clang HOSTCXX=$(KERNEL_LLVM_BIN)/clang++ \
-    HOSTLD=$(KERNEL_LLVM_BIN)/ld.lld HOSTAR=$(KERNEL_LLVM_BIN)/llvm-ar
-
+TARGET_KERNEL_ARCH := arm64
 TARGET_KERNEL_CONFIG := sanders_defconfig
 TARGET_KERNEL_RECOVERY_CONFIG := sanders_recovery_defconfig
-TARGET_KERNEL_SOURCE := kernel/motorola/msm8953
+TARGET_KERNEL_SOURCE := kernel/msm-4.9
 TARGET_KERNEL_VERSION := 4.9
+TARGET_CUSTOM_DTBTOOL := dtbToolLineage
+KERNEL_LLVM_SUPPORT := true
+KERNEL_FULL_LLVM := false
+KERNEL_SD_LLVM_SUPPORT := false
+
+# Platform & Video
+QCOM_BOARD_PLATFORMS += msm8953
+MSM_VIDC_TARGET_LIST += msm8953
+
+# Power
+TARGET_USES_INTERACTION_BOOST := true
+$(call soong_config_set,qti_thermal,netlink,false)
 
 # Keymaster
 TARGET_PROVIDES_KEYMASTER := true
@@ -134,8 +136,7 @@ BOARD_VENDORIMAGE_FILE_SYSTEM_TYPE := ext4
 TARGET_USERIMAGES_USE_EXT4 := true
 TARGET_USERIMAGES_USE_F2FS := true
 
-TARGET_FS_CONFIG_GEN := \
-    $(DEVICE_PATH)/configs/config.fs \
+TARGET_FS_CONFIG_GEN += \
     $(DEVICE_PATH)/configs/mot_aids.fs
 
 # Partitions - Retrofit Dynamic Partitions
@@ -148,17 +149,9 @@ BOARD_SUPER_PARTITION_OEM_DEVICE_SIZE := 805306368
 BOARD_SUPER_PARTITION_SIZE := 5100273664
 BOARD_QTI_DYNAMIC_PARTITIONS_SIZE := 5096079360 # BOARD_SUPER_PARTITION_SIZE - 4MB
 
-ifneq ($(WITH_GMS),true)
-BOARD_PRODUCTIMAGE_EXTFS_INODE_COUNT := -1
-BOARD_PRODUCTIMAGE_PARTITION_RESERVED_SIZE := 392265885
-BOARD_SYSTEMIMAGE_EXTFS_INODE_COUNT := -1
-BOARD_SYSTEMIMAGE_PARTITION_RESERVED_SIZE := 137264995
-endif
-
 # Root
-BOARD_ROOT_EXTRA_FOLDERS := persist
-BOARD_ROOT_EXTRA_SYMLINKS := \
-    /mnt/vendor/persist:/persist
+# Create root mount point symlinks required by legacy blobs
+TARGET_MOUNT_POINTS_SYMLINKS := true
 
 # Properties
 TARGET_ODM_PROP += $(DEVICE_PATH)/properties/odm.prop
@@ -176,8 +169,7 @@ TARGET_USES_OLD_MNC_FORMAT := true
 VENDOR_SECURITY_PATCH := $(PLATFORM_SECURITY_PATCH)
 
 # SELinux
-include device/lineage/sepolicy/libion/sepolicy.mk
-include device/qcom/sepolicy-legacy-um/SEPolicy.mk
+include vendor/aospa/sepolicy/libion/sepolicy.mk
 BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
 SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/private
 
@@ -188,16 +180,17 @@ TARGET_RELEASETOOLS_EXTENSIONS := $(DEVICE_PATH)
 PRODUCT_FULL_TREBLE_OVERRIDE := true
 
 # Wi-Fi
-BOARD_HOSTAPD_DRIVER := NL80211
-BOARD_HOSTAPD_PRIVATE_LIB := lib_driver_cmd_qcwcn
 BOARD_WLAN_DEVICE := qcwcn
+BOARD_HOSTAPD_DRIVER := NL80211
+BOARD_HOSTAPD_PRIVATE_LIB := //hardware/qcom/wlan/qcwcn/wpa_supplicant_8_lib:lib_driver_cmd_$(BOARD_WLAN_DEVICE)
 BOARD_WPA_SUPPLICANT_DRIVER := NL80211
-BOARD_WPA_SUPPLICANT_PRIVATE_LIB := lib_driver_cmd_qcwcn
+BOARD_WPA_SUPPLICANT_PRIVATE_LIB := //hardware/qcom/wlan/qcwcn/wpa_supplicant_8_lib:lib_driver_cmd_$(BOARD_WLAN_DEVICE)
 PRODUCT_VENDOR_MOVE_ENABLED := true
 WIFI_DRIVER_STATE_CTRL_PARAM := "/sys/module/wlan/parameters/fwpath"
 WIFI_DRIVER_STATE_OFF := ""
 WIFI_DRIVER_STATE_ON := ""
 WIFI_HAL_INTERFACE_COMBINATIONS := {{{STA}, 1}, {{AP}, 1}}, {{{STA}, 1}, {{P2P}, 1}}
 WIFI_HIDL_UNIFIED_SUPPLICANT_SERVICE_RC_ENTRY := true
+WPA_SUPPLICANT_VERSION := VER_0_8_X
 
 include vendor/motorola/sanders/BoardConfigVendor.mk

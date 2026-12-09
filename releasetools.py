@@ -1,6 +1,5 @@
 #
-# Copyright (C) 2026 The LineageOS Project
-#
+# SPDX-FileCopyrightText: 2026-2027 Paranoid Android
 # SPDX-License-Identifier: Apache-2.0
 #
 
@@ -13,6 +12,4 @@ def IncrementalOTA_InstallEnd(info):
 def OTA_InstallEnd(info):
   info.script.Print("Configuring device-specific features...")
   info.script.AppendExtra('package_extract_file("install/bin/check_device.sh", "/tmp/check_device.sh");')
-  info.script.AppendExtra('set_metadata("/tmp/check_device.sh", "uid", 0, "gid", 0, "mode", 0755);')
-  info.script.AppendExtra('run_program("/tmp/check_device.sh");')
-  info.script.AppendExtra('delete("/tmp/check_device.sh");')
+  info.script.AppendExtra('run_program("/system/bin/sh", "/tmp/check_device.sh");')

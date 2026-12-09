@@ -373,9 +373,6 @@ vendor/lib/modules/isdbt.ko|8799cc6c2ec905c1134d23fd5b6d1fb6c4e4784e
 product/lib64/libdtvhal.so|f2ac1307ed9dbe3da1b3a1da5b947da1b085b62c
 product/lib64/libdtvtuner.so|1667ff29c199f9ae9abe1d57f9a43300ab594b07
 
-# FM - from FP3-REL-6.A.040.4-gms-c8a26ca8-user
-vendor/lib64/vendor.qti.hardware.fm@1.0.so|a7c3fdcdfdf2d982b04baa89e0e4dc5f5d505bf7
-
 # Fingerprint
 vendor/bin/hw/android.hardware.biometrics.fingerprint@2.1-fpcservice|615061720c7da889c92e38c197042a2a32ca071d|29a4f771d34fcc1cacecb117da2ef2d05a751fcb
 vendor/etc/init/android.hardware.biometrics.fingerprint@2.1-service.rc|7574aa1db5fc0a8343cdd8910e62994d650fbe59|7574aa1db5fc0a8343cdd8910e62994d650fbe59
