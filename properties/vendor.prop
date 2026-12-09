@@ -73,9 +73,6 @@ media.aac_51_output_enabled=true
 media.msm8956hw=0
 mmp.enable.3g2=true
 
-# Perf
-ro.vendor.extension_library=libqti-perfd-client.so
-
 # Radio & Telephony
 persist.data.netmgrd.qos.enable=true
 persist.vendor.cne.rat.wlan.chip.oem=WCN
