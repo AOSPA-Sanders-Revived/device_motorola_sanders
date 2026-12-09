@@ -59,6 +59,7 @@ def rename_ppeiscore_symbols(
 namespace_imports = [
     'device/motorola/sanders',
     'hardware/motorola',
+    'vendor/qcom/common/vendor/gps-legacy',
 ]
 
 blob_fixups: blob_fixups_user_type = {

@@ -378,41 +378,6 @@ vendor/bin/hw/android.hardware.biometrics.fingerprint@2.1-fpcservice|615061720c7
 vendor/etc/init/android.hardware.biometrics.fingerprint@2.1-service.rc|7574aa1db5fc0a8343cdd8910e62994d650fbe59|7574aa1db5fc0a8343cdd8910e62994d650fbe59
 vendor/lib/com.fingerprints.extension@1.0_vendor.so|8d367c200fb1bc6e6e1cde06008c783d3873caf7|f2fc9d60f97583ae2accbcaed7fb4c7a90cea3fe
 
-# GPS - from FP3-REL-6.A.040.4-gms-c8a26ca8-user
-vendor/bin/loc_launcher
-vendor/bin/lowi-server
-vendor/bin/xtra-daemon
-vendor/etc/xtwifi.conf
-vendor/etc/vintf/manifest/vendor.qti.gnss@4.0-service.xml
-vendor/lib64/hw/vendor.qti.gnss@4.0-impl.so
-vendor/lib64/libcdfw_remote_api.so
-vendor/lib64/libcdfw.so
-vendor/lib64/libdataitems.so
-vendor/lib64/libgdtap.so
-vendor/lib64/libgnsspps.so
-vendor/lib64/liblbs_core.so
-vendor/lib64/libloc_api_v02.so
-vendor/lib64/liblocationservice_glue.so
-vendor/lib64/liblocationservice.so
-vendor/lib64/libloc_socket.so
-vendor/lib64/liblowi_client.so
-vendor/lib64/liblowi_wifihal.so
-vendor/lib64/libqcc_file_agent.so
-vendor/lib64/libxtadapter.so
-vendor/lib64/vendor.qti.gnss@1.0.so
-vendor/lib64/vendor.qti.gnss@1.1.so
-vendor/lib64/vendor.qti.gnss@1.2.so
-vendor/lib64/vendor.qti.gnss@2.0.so
-vendor/lib64/vendor.qti.gnss@2.1.so
-vendor/lib64/vendor.qti.gnss@3.0.so
-vendor/lib64/vendor.qti.gnss@4.0-service.so
-vendor/lib64/vendor.qti.gnss@4.0.so
-vendor/lib64/vendor.qti.hardware.qccsyshal@1.0.so
-
-# GPS dependencies - from LA.UM.9.6.2.r1-04200-89xx.0
-vendor/lib64/libizat_client_api.so|a82d387c3095f8b8c48d4e0e076c28412a752ecf
-vendor/lib64/libizat_core.so|a81c4da66d0e03aa5e9088807b2a56d015bc036b
-
 # Gatekeeper - from FP3-REL-6.A.040.4-gms-c8a26ca8-user
 vendor/lib64/hw/gatekeeper.msm8953.so
 
@@ -622,7 +587,6 @@ vendor/lib64/libnetmgr_common.so|9db269c9f9ec41d63e6030c6c576e428491903ff
 vendor/lib64/libnlnetmgr.so|96665871048b2a4ba0464280c1fc51fdde6946c7
 vendor/lib64/liboemaids_vendor.so|aa0124f8e450cd3a0a30124b8a25b8ea2e53c0f4
 vendor/lib64/libqcmaputils.so|0f1c9cc5f0e90dffe630d274339eb5dea4985d05
-vendor/lib64/libqrtr.so|66a47461451a034e8cc459aca704039e09da1d80
 vendor/lib64/libqsocket.so|adf6bfbcba14f1fecda7de1eaa9dcd9b78cd12de
 vendor/lib64/libril-qc-ltedirectdisc.so|ae4c09418b04e0046dd45152a3c7422538d509af
 vendor/lib64/libril-qc-radioconfig.so|3f13e0fa672e1bb06a3207d2e9f4ddf5f968a765

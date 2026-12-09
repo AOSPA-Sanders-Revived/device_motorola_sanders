@@ -67,9 +67,6 @@ vendor.display.disable_scaler=1
 # FM
 ro.vendor.fm.use_audio_session=true
 
-# GPS / Location
-persist.backup.ntpServer=0.pool.ntp.org
-
 # Media
 av.debug.disable.pers.cache=1
 media.aac_51_output_enabled=true
