@@ -155,12 +155,6 @@ PRODUCT_PACKAGES += \
     android.hardware.keymaster@4.0-service \
     libion.vendor
 
-# Health
-PRODUCT_PACKAGES += \
-    android.hardware.health@2.1-impl:64 \
-    android.hardware.health@2.1-impl.recovery \
-    android.hardware.health@2.1-service
-
 # HIDL
 PRODUCT_PACKAGES += \
     android.hidl.base@1.0 \
@@ -332,6 +326,7 @@ PRODUCT_PACKAGES += \
 TARGET_GPS_COMPONENT_VARIANT := gps-legacy
 TARGET_COMMON_QTI_COMPONENTS += \
     av \
+    charging \
     gps \
     vibrator
 
@@ -369,8 +364,7 @@ PRODUCT_COPY_FILES += \
 # Shims
 PRODUCT_PACKAGES += \
     libcamera_graphicbuffer_shim \
-    libgui_shim_vendor \
-    libmemset_shim
+    libgui_shim_vendor
 
 # Thermal
 PRODUCT_PACKAGES += \

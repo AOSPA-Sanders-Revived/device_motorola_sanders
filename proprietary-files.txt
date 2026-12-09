@@ -319,12 +319,6 @@ vendor/lib/libmmcamera_ubifocus_lib.so
 vendor/lib/libmmcamera_vstab_module.so
 vendor/lib/libtrueportrait.so
 
-# Charger - from deen_sprout
-vendor/bin/hvdcp_opti
-
-# Charger - from sanders_retail
-vendor/bin/charge_only_mode
-
 # DRM - Widevine - from LA.UM.10.6.2.r1-02500-89xx.0
 vendor/bin/hw/android.hardware.drm@1.4-service.widevine|0789856c51366175e1e7878e378f586c3eca7bd9
 vendor/etc/init/android.hardware.drm@1.4-service.widevine.rc|992f63e9700da29099e0590858a6becaaadb2976

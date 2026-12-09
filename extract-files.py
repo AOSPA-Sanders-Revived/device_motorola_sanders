@@ -64,9 +64,6 @@ namespace_imports = [
 
 blob_fixups: blob_fixups_user_type = {
 
-    'vendor/bin/charge_only_mode': blob_fixup()
-        .add_needed('libmemset_shim.so'),
-
     'vendor/bin/hw/android.hardware.biometrics.fingerprint@2.1-fpcservice': blob_fixup()
         .binary_regex_replace(b'/firmware/image', b'/vendor/f/image'),
 
