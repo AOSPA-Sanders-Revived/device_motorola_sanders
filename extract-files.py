@@ -59,6 +59,7 @@ def rename_ppeiscore_symbols(
 namespace_imports = [
     'device/motorola/sanders',
     'hardware/motorola',
+    'vendor/qcom/common/vendor/adreno/5xx',
     'vendor/qcom/common/vendor/gps-legacy',
 ]
 
