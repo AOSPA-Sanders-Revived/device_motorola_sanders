@@ -14,6 +14,7 @@ from extract_utils.utils import run_cmd
 
 from extract_utils.fixups_lib import (
     lib_fixups,
+    lib_fixups_user_type,
 )
 from extract_utils.fixups_blob import (
     blob_fixup,
@@ -60,6 +61,8 @@ namespace_imports = [
     'device/motorola/sanders',
     'hardware/motorola',
     'vendor/qcom/common/vendor/adreno/5xx',
+    'vendor/qcom/common/vendor/display',
+    'vendor/qcom/common/vendor/display/4.9',
     'vendor/qcom/common/vendor/gps-legacy',
 ]
 
