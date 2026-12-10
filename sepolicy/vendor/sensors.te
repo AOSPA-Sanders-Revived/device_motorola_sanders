@@ -1,2 +1,6 @@
 get_prop(sensors, moto_boot_prop)
 allow sensors sysfs:file read;
+
+# The sensor daemon uses diag and binds a privileged socket on Sanders.
+allow sensors diag_device:chr_file rw_file_perms;
+allow sensors self:capability net_bind_service;
