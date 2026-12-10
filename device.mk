@@ -43,8 +43,7 @@ PRODUCT_SHIPPING_API_LEVEL := 25
 PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH) \
     hardware/motorola \
-    hardware/qcom/wlan \
-    vendor/qcom/opensource/usb/etc
+    hardware/qcom/wlan
 
 # ANT+ interface required by com.dsi.ant@1.0-impl and libbt-hidlclient
 PRODUCT_PACKAGES += \
@@ -285,8 +284,6 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.telephony.gsm.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.telephony.gsm.xml \
     frameworks/native/data/etc/android.hardware.telephony.ims.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.telephony.ims.xml \
     frameworks/native/data/etc/android.hardware.touchscreen.multitouch.jazzhand.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.touchscreen.multitouch.jazzhand.xml \
-    frameworks/native/data/etc/android.hardware.usb.accessory.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.usb.accessory.xml \
-    frameworks/native/data/etc/android.hardware.usb.host.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.usb.host.xml \
     frameworks/native/data/etc/android.hardware.vulkan.compute-0.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.vulkan.compute-0.xml \
     frameworks/native/data/etc/android.hardware.vulkan.level-0.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.vulkan.level-0.xml \
     frameworks/native/data/etc/android.hardware.vulkan.version-1_1.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.vulkan.version-1_1.xml \
@@ -319,6 +316,7 @@ TARGET_COMMON_QTI_COMPONENTS += \
     charging \
     gps \
     perf \
+    usb \
     vibrator
 
 # Radio / Telephony / IMS
@@ -366,14 +364,7 @@ PRODUCT_COPY_FILES += \
 
 # USB
 PRODUCT_PACKAGES += \
-    android.hardware.usb@1.0-service \
-    init.qcom.usb.rc \
-    init.qcom.usb.sh
-
-PRODUCT_VENDOR_PROPERTIES += \
-    vendor.usb.controller=7000000.dwc3 \
-    vendor.usb.use_ffs_mtp=0 \
-    vendor.usb.use_gadget_hal=0
+    android.hardware.usb@1.0-service.basic
 
 # Wi-Fi & WCNSS
 PRODUCT_PACKAGES += \
