@@ -1,0 +1,24 @@
+//
+// SPDX-FileCopyrightText: Paranoid Android
+// SPDX-License-Identifier: Apache-2.0
+//
+
+prebuilt_etc {
+    name: "RemovePackages",
+    src: "Android.bp",
+    installable: false,
+    product_specific: true,
+    overrides: [
+        "AndroidAutoStub",
+        "Chrome64",
+        "Drive",
+        "FamilyLinkParentalControls",
+        "Gemini",
+        "Gmail2",
+        "Maps",
+        "PersonalSafety",
+        "Wellbeing",
+        "YouTube",
+        "talkback",
+    ],
+}
