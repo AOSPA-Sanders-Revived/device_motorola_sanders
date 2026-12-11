@@ -1,1 +1,2 @@
 allow platform_app isdbt_device:chr_file rw_file_perms;
+get_prop(platform_app, bluetooth_lea_prop)
