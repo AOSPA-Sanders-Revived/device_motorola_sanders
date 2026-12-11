@@ -308,6 +308,7 @@ PRODUCT_PACKAGES += \
 # QTI Components
 TARGET_GPS_COMPONENT_VARIANT := gps-legacy
 TARGET_COMMON_QTI_COMPONENTS += \
+    alarm \
     av \
     charging \
     gps \
