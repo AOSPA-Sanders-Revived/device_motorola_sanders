@@ -160,8 +160,7 @@ blob_fixups: blob_fixups_user_type = {
         .binary_regex_replace(b'/system/etc/camera/', b'/vendor/etc/camera/'),
 
     'vendor/lib/libmot_gpu_mapper.so': blob_fixup()
-        .replace_needed('libgui.so', 'libgui_shim_vendor.so')
-        .add_needed('libgui_vendor.so')
+        .add_needed('libgui_shim_vendor.so')
         .add_needed('libcamera_graphicbuffer_shim.so')
         .binary_regex_replace(b'(_ZNK?7android13)GraphicBuffer', rb'\1SandersBuffer'),
 
