@@ -1,0 +1,40 @@
+cc_defaults {
+	name: "thermal_hal_sanders_defaults",
+	srcs: [
+		"thermalUtils.cpp",
+		"thermalMonitor.cpp",
+	],
+}
+
+// AIDL thermal service adapted from mido-4.19 for the Sanders MSM8953 zones.
+cc_binary {
+	name: "android.hardware.thermal-service.qti.sanders",
+	defaults: ["thermal_hal_sanders_defaults"],
+	relative_install_path: "hw",
+	init_rc: ["android.hardware.thermal-service.qti.sanders.rc"],
+	vintf_fragments: ["android.hardware.thermal-service.qti.sanders.xml"],
+	vendor: true,
+	shared_libs: [
+		"libbase",
+		"libbinder_ndk",
+		"android.hardware.thermal-V1-ndk",
+		"libcutils",
+		"libutils",
+		"liblog",
+	],
+	srcs: [
+		"service.cpp",
+		"thermal.cpp",
+		"thermalConfig.cpp",
+		"thermalCommon.cpp",
+	],
+	header_libs: [
+		"liblog_headers",
+		"libcutils_headers",
+	],
+	cflags: [
+		"-Wno-unused-parameter",
+		"-Wno-unused-variable",
+		"-fexceptions",
+	],
+}
