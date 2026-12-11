@@ -1,0 +1,5 @@
+service vendor.thermal-hal-sanders /vendor/bin/hw/android.hardware.thermal-service.qti.sanders
+    interface aidl android.hardware.thermal.IThermal/default
+    class hal
+    user root
+    group root

@@ -1,0 +1,4 @@
+# This HAL reads Qualcomm thermal zones and emits thermal uevents.
+r_dir_file(hal_thermal_default, sysfs_thermal)
+allow hal_thermal_default sysfs_thermal:file w_file_perms;
+allow hal_thermal_default self:netlink_kobject_uevent_socket create_socket_perms_no_ioctl;
