@@ -153,11 +153,6 @@ on boot
     setprop vendor.usb.rmnet.inst.name "rmnet"
     setprop vendor.usb.dpl.inst.name "dpl"
 
-    #Turn on GPU rate stats through gcc_oxili_gfx3d_clk
-    chown system system /sys/kernel/debug/clk/gcc_oxili_gfx3d_clk/rate_stats
-    chmod 0664 /sys/kernel/debug/clk/gcc_oxili_gfx3d_clk/rate_stats
-    write /sys/kernel/debug/clk/gcc_oxili_gfx3d_clk/rate_stats 1
-
 service wcnss-service /vendor/bin/wcnss_service
     class late_start
     user system

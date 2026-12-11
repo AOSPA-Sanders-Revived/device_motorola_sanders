@@ -17,3 +17,4 @@ get_prop(mm-qcamerad, moto_boot_prop)
 allow mm-qcamerad vendor_camera_data_file:file { create };
 allow mm-qcamerad vendor_camera_data_file:dir { create_dir_perms };
 allow mm-qcamerad vendor_camera_data_file:sock_file { create unlink write };
+allow mm-qcamerad sysfs_graphics:dir search;
