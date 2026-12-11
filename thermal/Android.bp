@@ -6,7 +6,7 @@ cc_defaults {
 	],
 }
 
-# AIDL thermal service adapted from mido-4.19 for the Sanders MSM8953 zones.
+// AIDL thermal service adapted from mido-4.19 for the Sanders MSM8953 zones.
 cc_binary {
 	name: "android.hardware.thermal-service.qti.sanders",
 	defaults: ["thermal_hal_sanders_defaults"],
