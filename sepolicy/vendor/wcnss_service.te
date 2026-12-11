@@ -5,4 +5,4 @@ allow wcnss_service sysfs_net:file rw_file_perms;
 
 dontaudit wcnss_service { default_prop system_prop }:file r_file_perms;
 dontaudit wcnss_service kmsg_device:chr_file write;
-get_prop(wcnss_service, serialno_prop)
+dontaudit wcnss_service serialno_prop:file r_file_perms;
