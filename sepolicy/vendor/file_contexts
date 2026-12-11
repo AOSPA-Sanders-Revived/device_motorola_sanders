@@ -14,6 +14,9 @@
 # Metadata
 /dev/block/platform/soc/7824900\.sdhci/by-name/metadata       u:object_r:metadata_block_device:s0
 
+# Lights HAL
+/(vendor|system/vendor)/bin/hw/android\.hardware\.light-service\.sanders u:object_r:hal_light_default_exec:s0
+
 # Root firmware mount-point links
 /bt_firmware                                                  u:object_r:bt_firmware_file:s0
 /dcp_firmware                                                 u:object_r:firmware_file:s0

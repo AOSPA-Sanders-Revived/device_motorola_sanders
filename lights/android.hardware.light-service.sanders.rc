@@ -1,0 +1,5 @@
+service vendor.light-sanders /vendor/bin/hw/android.hardware.light-service.sanders
+    class hal
+    user system
+    group system
+    shutdown critical

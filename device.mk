@@ -194,6 +194,10 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     libstdc++_vendor
 
+# Lights
+PRODUCT_PACKAGES += \
+    android.hardware.light-service.sanders
+
 # Media & Codecs
 
 $(call soong_config_set_bool,libion,legacy_impl,true)
